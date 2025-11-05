@@ -1,23 +1,47 @@
 // src/components/Header.tsx
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 
 const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 768) setMenuOpen(false);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
   const handleMouseEnter = (name: string) => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setActiveSubmenu(name);
+    if (window.innerWidth > 768) {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      setActiveSubmenu(name);
+    }
   };
 
   const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => setActiveSubmenu(null), 250);
+    if (window.innerWidth > 768) {
+      timeoutRef.current = setTimeout(() => setActiveSubmenu(null), 250);
+    }
   };
 
-  // 🎨 تم تیره
+  const handleSubmenuClick = (name: string) => {
+    if (window.innerWidth <= 768) {
+      setActiveSubmenu(activeSubmenu === name ? null : name);
+    }
+  };
+
+  const closeMenuOnClick = () => {
+    if (window.innerWidth <= 768) {
+      setMenuOpen(false);
+      setActiveSubmenu(null);
+    }
+  };
+
   const colors = {
     bg: "#121212",
     text: "#f5f5f5",
@@ -58,6 +82,8 @@ const Header: React.FC = () => {
         {/* لوگو */}
         <a
           href="/"
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
             display: "flex",
             alignItems: "center",
@@ -80,7 +106,7 @@ const Header: React.FC = () => {
           <span>Decamond Petro Sazeh</span>
         </a>
 
-        {/* منوی موبایل */}
+        {/* دکمه همبرگر */}
         <button
           onClick={toggleMenu}
           style={{
@@ -91,25 +117,30 @@ const Header: React.FC = () => {
             color: colors.link,
             cursor: "pointer",
           }}
-          className="hamburger-btn"
+          className={`hamburger-btn ${menuOpen ? "active" : ""}`}
         >
           ☰
         </button>
 
         {/* منو */}
         <ul
+          className={`menu ${menuOpen ? "open" : ""}`}
           style={{
             listStyle: "none",
             display: "flex",
-            gap: "20px",
+            gap: "25px",
             margin: 0,
             padding: 0,
+            alignItems: "center",
+            transition: "all 0.3s ease",
           }}
-          className={`menu ${menuOpen ? "open" : ""}`}
         >
           <li>
             <a
               href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenuOnClick}
               style={{
                 color: colors.link,
                 textDecoration: "none",
@@ -118,9 +149,7 @@ const Header: React.FC = () => {
               onMouseOver={(e) =>
                 (e.currentTarget.style.color = colors.linkHover)
               }
-              onMouseOut={(e) =>
-                (e.currentTarget.style.color = colors.link)
-              }
+              onMouseOut={(e) => (e.currentTarget.style.color = colors.link)}
             >
               Home
             </a>
@@ -134,12 +163,16 @@ const Header: React.FC = () => {
           >
             <a
               href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                handleSubmenuClick("products");
+              }}
               style={{
                 color: colors.link,
                 textDecoration: "none",
                 fontWeight: 500,
+                cursor: "pointer",
               }}
-              onClick={(e) => e.preventDefault()}
             >
               Products ▾
             </a>
@@ -147,8 +180,8 @@ const Header: React.FC = () => {
             {activeSubmenu === "products" && (
               <ul
                 style={{
-                  position: "absolute",
-                  top: "100%",
+                  position: window.innerWidth > 768 ? "absolute" : "relative",
+                  top: window.innerWidth > 768 ? "100%" : "0",
                   left: 0,
                   backgroundColor: colors.submenuBg,
                   color: colors.submenuText,
@@ -156,9 +189,10 @@ const Header: React.FC = () => {
                   minWidth: "200px",
                   display: "flex",
                   flexDirection: "column",
-                  boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
                   borderRadius: "8px",
+                  marginTop: "8px",
                   padding: 0,
+                  overflow: "hidden",
                 }}
               >
                 {[
@@ -174,11 +208,13 @@ const Header: React.FC = () => {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={closeMenuOnClick}
                       style={{
                         color: colors.submenuText,
                         padding: "10px 15px",
                         display: "block",
                         textDecoration: "none",
+                        transition: "all 0.2s ease",
                       }}
                       onMouseOver={(e) => {
                         e.currentTarget.style.backgroundColor =
@@ -202,6 +238,9 @@ const Header: React.FC = () => {
           <li>
             <a
               href="/ServicesCard"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenuOnClick}
               style={{
                 color: colors.link,
                 textDecoration: "none",
@@ -210,9 +249,7 @@ const Header: React.FC = () => {
               onMouseOver={(e) =>
                 (e.currentTarget.style.color = colors.linkHover)
               }
-              onMouseOut={(e) =>
-                (e.currentTarget.style.color = colors.link)
-              }
+              onMouseOut={(e) => (e.currentTarget.style.color = colors.link)}
             >
               Services
             </a>
@@ -221,6 +258,9 @@ const Header: React.FC = () => {
           <li>
             <a
               href="/Quality"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenuOnClick}
               style={{
                 color: colors.link,
                 textDecoration: "none",
@@ -229,9 +269,7 @@ const Header: React.FC = () => {
               onMouseOver={(e) =>
                 (e.currentTarget.style.color = colors.linkHover)
               }
-              onMouseOut={(e) =>
-                (e.currentTarget.style.color = colors.link)
-              }
+              onMouseOut={(e) => (e.currentTarget.style.color = colors.link)}
             >
               Quality
             </a>
@@ -245,12 +283,16 @@ const Header: React.FC = () => {
           >
             <a
               href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                handleSubmenuClick("about");
+              }}
               style={{
                 color: colors.link,
                 textDecoration: "none",
                 fontWeight: 500,
+                cursor: "pointer",
               }}
-              onClick={(e) => e.preventDefault()}
             >
               About Us ▾
             </a>
@@ -258,18 +300,18 @@ const Header: React.FC = () => {
             {activeSubmenu === "about" && (
               <ul
                 style={{
-                  position: "absolute",
-                  top: "100%",
+                  position: window.innerWidth > 768 ? "absolute" : "relative",
+                  top: window.innerWidth > 768 ? "100%" : "0",
                   left: 0,
                   backgroundColor: colors.submenuBg,
-                  color: colors.submenuText,
                   listStyle: "none",
                   minWidth: "200px",
                   display: "flex",
                   flexDirection: "column",
-                  boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
                   borderRadius: "8px",
+                  marginTop: "8px",
                   padding: 0,
+                  overflow: "hidden",
                 }}
               >
                 {[
@@ -281,11 +323,13 @@ const Header: React.FC = () => {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={closeMenuOnClick}
                       style={{
                         color: colors.submenuText,
                         padding: "10px 15px",
                         display: "block",
                         textDecoration: "none",
+                        transition: "all 0.2s ease",
                       }}
                       onMouseOver={(e) => {
                         e.currentTarget.style.backgroundColor =
@@ -308,12 +352,13 @@ const Header: React.FC = () => {
         </ul>
       </nav>
 
-      {/* 🎯 استایل مخصوص موبایل */}
+      {/* 📱 استایل واکنش‌گرا */}
       <style>{`
         @media (max-width: 768px) {
           .hamburger-btn {
             display: block !important;
           }
+
           .menu {
             position: absolute;
             top: 90px;
@@ -321,11 +366,24 @@ const Header: React.FC = () => {
             background: ${colors.bg};
             flex-direction: column;
             width: 100%;
-            display: none;
-            padding: 15px 0;
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: all 0.4s ease;
           }
+
           .menu.open {
-            display: flex;
+            max-height: 500px;
+            opacity: 1;
+          }
+
+          .menu li {
+            text-align: center;
+            padding: 10px 0;
+          }
+
+          .menu li a {
+            font-size: 1rem;
           }
         }
       `}</style>
