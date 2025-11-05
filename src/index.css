@@ -1,0 +1,32 @@
+:root {
+  --bg: #f9f9fb;
+  --bg-2: #ffffff;
+  --fg: #0b1320;
+  --muted: #51607a;
+  --accent: #2cd4a6;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1320;
+  --bg-2: #151b2b;
+  --fg: #f6f8fc;
+  --muted: #a8b3cf;
+  --accent: #2cd4a6;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+/* جلوگیری از اسکرول افقی در کل صفحه */
+html, body {
+  overflow-x: hidden;
+}
+
+/* اطمینان از اینکه عرض هیچ عنصر از صفحه بیشتر نیست */
+* {
+  box-sizing: border-box;
+  max-width: 100%;
+}

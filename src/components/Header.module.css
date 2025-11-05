@@ -1,0 +1,158 @@
+/* =======================
+   متغیرهای تم
+   ======================= */
+  
+  
+  /* تم تیره */
+  [data-theme="dark"] {
+    --bg: #1a1a1a;
+    --text-color: #f5f5f5;
+    --link-color: #fff;
+    --link-hover: #ffd700;
+    --submenu-bg: #222;
+    --submenu-text: #f5f5f5;
+    --submenu-hover-bg: #333;
+    --submenu-hover-color: #00d4ff;
+  }
+  
+  /* =======================
+     هدر اصلی
+     ======================= */
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background-color: #1a1a1a;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  
+  /* =======================
+     منو و برند
+     ======================= */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1300px;
+  }
+  
+  .navBrand {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    color: var(--link-color);
+    font-size: 1.3rem;
+    text-decoration: none;
+  }
+  
+  .brandLogo {
+    width: 40px;
+    height: 40px;
+    background-image: url("/images/DPS-LOGO-ENG..jpg"); /* public/images */
+    background-size: cover;
+    margin-right: 10px;
+  }
+  
+  /* =======================
+     منوی اصلی
+     ======================= */
+  .menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  
+  .menu li a {
+    color: var(--link-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  
+  .menu li a:hover {
+    color: var(--link-hover);
+  }
+  
+  /* زیرمنو */
+  .hasSubmenu {
+    position: relative;
+  }
+  
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--submenu-bg);
+    color: var(--submenu-text);
+    list-style: none;
+    min-width: 200px;
+    display: none;
+    flex-direction: column;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    z-index: 1000;
+  }
+  
+  .submenu li a {
+    color: var(--submenu-text);
+    padding: 10px 15px;
+    display: block;
+  }
+  
+  .submenu li a:hover {
+    background-color: var(--submenu-hover-bg);
+    color: var(--submenu-hover-color);
+  }
+  
+  .show {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* =======================
+     منوی موبایل
+     ======================= */
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--link-color);
+    cursor: pointer;
+  }
+  
+  @media (max-width: 768px) {
+    .hamburger {
+      display: block;
+    }
+  
+    .menu {
+      position: absolute;
+      top: 90px;
+      left: 0;
+      background: var(--bg);
+      flex-direction: column;
+      width: 100%;
+      display: none;
+      padding: 15px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+  
+    .menu.open {
+      display: flex;
+    }
+  
+    .submenu {
+      position: relative;
+      box-shadow: none;
+    }
+  }
+  
