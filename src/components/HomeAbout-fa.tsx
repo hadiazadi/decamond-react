@@ -1,15 +1,15 @@
 import React from "react";
 
-const HomeAbout: React.FC = () => {
+const HomeAboutfa: React.FC = () => {
   return (
     <main style={styles.container} dir="rtl">
       <article style={styles.card}>
         <div style={styles.content}>
-          <h1 style={styles.title}>1 و 2 - صفحه اصلی، درباره ما</h1>
-          <div style={styles.meta}>فایل منبع: 1 and 2-Home, About us.docx</div>
+          <h1 style={styles.title}>صفحه اصلی، درباره ما</h1>
+          <div style={styles.meta}>فایل منبع Home, About us.docx</div>
 
           <section style={styles.section}>
-            <h2 style={styles.heading}>1- صفحه اصلی</h2>
+            <h2 style={styles.heading}>صفحه اصلی</h2>
             <p style={styles.text}>
               شرکت <strong>Decamond Petro Sazeh</strong> یک تأمین‌کننده جهانی در زمینه نفت و گاز،
               پروژه‌های خشکی و فراساحل، معدن، نیرو و صنعت آب است که مسئولیت کامل نصب، راه‌اندازی و
@@ -18,8 +18,8 @@ const HomeAbout: React.FC = () => {
           </section>
 
           <section style={styles.section}>
-            <h2 style={styles.heading}>2- درباره ما</h2>
-            <h3 style={styles.subheading}>2-1- معرفی</h3>
+            <h2 style={styles.heading}>درباره ما</h2>
+            <h3 style={styles.subheading}>معرفی</h3>
             <p style={styles.text}>
               شرکت <strong>Decamond Petro Sazeh</strong> با سال‌ها تجربه، مفتخر است که در چندین پروژه بزرگ از جمله تأمین و ساخت پروژه‌های گاز و پتروشیمی، پالایشگاه‌ها، نیروگاه‌ها، معادن و پروژه‌های آب فعال بوده است.  
               این شرکت آماده است تا خدمات فنی و مهندسی خود را در قالب روش‌های اجرایی نوین مانند مدیریت تأمین پروژه و مشاوره، به شرکت‌های پیشرو در صنایع نفت و گاز، نیرو، آب و معدن ارائه دهد.  
@@ -43,7 +43,7 @@ const HomeAbout: React.FC = () => {
           </section>
 
           <section style={styles.section}>
-            <h3 style={styles.subheading}>2-2- مأموریت، چشم‌انداز و ارزش‌ها</h3>
+            <h3 style={styles.subheading}>مأموریت، چشم‌انداز و ارزش‌ها</h3>
             <p style={styles.text}>
               هدف شرکت <strong>Decamond Petro Sazeh</strong> تثبیت و تقویت جایگاه مستحکم خود در بخش‌های برتر بازار نفت، گاز، شیمی، پتروشیمی، معدن، آب و تولید برق است.  
               در این بازارها، ما می‌خواهیم به عنوان یک شریک تجاری استراتژیک و ارائه‌دهنده خدمات «پلاتینیومی» شناخته شویم؛  
@@ -74,6 +74,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     fontFamily: "'Vazirmatn', sans-serif",
   },
   card: {
+    marginTop:"100px",
     backgroundColor: "#fff",
     borderRadius: "16px",
     boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
@@ -123,4 +124,4 @@ const styles: { [key: string]: React.CSSProperties } = {
   },
 };
 
-export default HomeAbout;
+export default HomeAboutfa;

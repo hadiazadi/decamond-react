@@ -46,16 +46,16 @@ const Header: React.FC = () => {
             <a href="#" onClick={(e) => e.preventDefault()}>Products ▾</a>
             <ul className={`${styles.submenu} ${activeSubmenu === "products" ? styles.show : ""}`}>
               <li><a href="/products/RotatingEquipments" target="_blank" rel="noopener noreferrer">Rotating Equipments</a></li>
-              <li><a href="/products/PlateSheet" target="_blank" rel="noopener noreferrer">Plate & Sheet</a></li>
-              <li><a href="/products/StructuralSteel" target="_blank" rel="noopener noreferrer">Structural Steel</a></li>
-              <li><a href="/products/Electrical" target="_blank" rel="noopener noreferrer">Electrical</a></li>
-              <li><a href="/products/Instrumentation" target="_blank" rel="noopener noreferrer">Instrumentation</a></li>
-              <li><a href="/products/FireSafety" target="_blank" rel="noopener noreferrer">Fire & Safety</a></li>
+              <li><a href="/products/PlateSheetCard" target="_blank" rel="noopener noreferrer">Plate & Sheet</a></li>
+              <li><a href="/products/StructuralSteelCard" target="_blank" rel="noopener noreferrer">Structural Steel</a></li>
+              <li><a href="/products/ElectricalCard" target="_blank" rel="noopener noreferrer">Electrical</a></li>
+              <li><a href="/products/InstrumentationCard" target="_blank" rel="noopener noreferrer">Instrumentation</a></li>
+              <li><a href="/products/FireSafetyCard" target="_blank" rel="noopener noreferrer">Fire & Safety</a></li>
             </ul>
           </li>
 
-          <li><a href="/services" target="_blank" rel="noopener noreferrer">Services</a></li>
-          <li><a href="/quality" target="_blank" rel="noopener noreferrer">Quality</a></li>
+          <li><a href="/ServicesCard" target="_blank" rel="noopener noreferrer">Services</a></li>
+          <li><a href="/Quality" target="_blank" rel="noopener noreferrer">Quality</a></li>
 
           {/* About */}
           <li
@@ -65,8 +65,8 @@ const Header: React.FC = () => {
           >
             <a href="#" onClick={(e) => e.preventDefault()}>About Us ▾</a>
             <ul className={`${styles.submenu} ${activeSubmenu === "about" ? styles.show : ""}`}>
-              <li><a href="/about/en" target="_blank" rel="noopener noreferrer">About (EN)</a></li>
-              <li><a href="/about/fa" target="_blank" rel="noopener noreferrer">درباره ما (FA)</a></li>
+              <li><a href="/about us/HomeAbout-en" target="_blank" rel="noopener noreferrer">About (EN)</a></li>
+              <li><a href="/about us/HomeAbout-fa" target="_blank" rel="noopener noreferrer">درباره ما (FA)</a></li>
             </ul>
           </li>
         </ul>

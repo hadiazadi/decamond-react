@@ -5,13 +5,13 @@ const HomeAbout: React.FC = () => {
     <main style={styles.container}>
       <article style={styles.card}>
         <div style={styles.content}>
-          <h1 style={styles.title}>1 &amp; 2 – Home, About Us</h1>
+          <h1 style={styles.title}>Home, About Us</h1>
           <div style={styles.meta}>
-            Source file: 1 and 2-Home, About us.docx
+            Source file:Home, About us.docx
           </div>
 
           <section style={styles.section}>
-            <h2 style={styles.sectionTitle}>1 – Home</h2>
+            <h2 style={styles.sectionTitle}>Home</h2>
             <p style={styles.text}>
               Decamond Petro Sazeh is a global supplier in Oil and Gas field,
               on-shore/off-shore plants, Mining, Power, and Water Industry with
@@ -21,9 +21,9 @@ const HomeAbout: React.FC = () => {
           </section>
 
           <section style={styles.section}>
-            <h2 style={styles.sectionTitle}>2 – About Us</h2>
+            <h2 style={styles.sectionTitle}>About Us</h2>
 
-            <h3 style={styles.subTitle}>2-1 – Introduction</h3>
+            <h3 style={styles.subTitle}>Introduction</h3>
             <p style={styles.text}>
               Decamond Petro Sazeh Company, with many years of experience, is
               proud to be active in several major projects including procurement
@@ -53,7 +53,7 @@ const HomeAbout: React.FC = () => {
               through the highest levels of service.
             </p>
 
-            <h3 style={styles.subTitle}>2-2 – Mission, Vision and Values</h3>
+            <h3 style={styles.subTitle}>Mission, Vision and Values</h3>
             <p style={styles.text}>
               Decamond Petro Sazeh aims to strengthen its solid position in the
               high-end market segment of oil, gas, chemical, petrochemical,
@@ -83,9 +83,11 @@ const styles: { [key: string]: React.CSSProperties } = {
     padding: "50px 20px",
     background: "linear-gradient(180deg, #f7f9fc 0%, #eef1f8 100%)",
     minHeight: "100vh",
+    
     fontFamily: "'Segoe UI', sans-serif",
   },
   card: {
+    marginTop:"100px",
     background: "#fff",
     borderRadius: "18px",
     boxShadow: "0 8px 25px rgba(0,0,0,0.08)",

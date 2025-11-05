@@ -101,7 +101,7 @@ export default function FireSafetyCard({
 
       <style>{`
         .fs-root{display:flex;justify-content:center;padding:2rem;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
-        .fs-card{width:100%;max-width:1100px;background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%);border-radius:14px;box-shadow:0 10px 30px rgba(10,20,30,0.08);overflow:hidden;display:grid;grid-template-columns:420px 1fr;gap:1px}
+        .fs-card{width:100%; max-width:1100px;background:linear-gradient(180deg,#ffffff 0%,#fbfdff 100%);border-radius:14px;box-shadow:0 10px 30px rgba(10,20,30,0.08);overflow:hidden;display:grid;grid-template-columns:420px 1fr;gap:1px}
 
         .fs-hero{margin:0;background:linear-gradient(90deg,rgba(255,94,87,0.04),rgba(255,183,77,0.03));display:flex;align-items:center;justify-content:center}
         .fs-hero-img{width:100%;height:100%;object-fit:cover;display:block}

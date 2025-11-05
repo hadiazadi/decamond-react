@@ -8,8 +8,8 @@ const InstrumentationCard: React.FC = () => {
           <img src="images/3-7.jpg" alt="Instrumentation hero" style={styles.hero} />
         </div>
         <div style={styles.content}>
-          <h1 style={styles.title}>3-7-Instrumentation</h1>
-          <div style={styles.meta}>Source file: 3-7-Instrumentation.docx</div>
+          <h1 style={styles.title}>Instrumentation</h1>
+          <div style={styles.meta}>Source file:Instrumentation.docx</div>
           <p>
             Decamond Petro Sazeh supply a wide range of Instrumentation products and
             accessories from well-known manufacturers that meet the ordered
@@ -62,6 +62,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     background: "#f8fafc",
   },
   pageCard: {
+    marginTop:"100px",
     maxWidth: "900px",
     width: "100%",
     background: "#fff",

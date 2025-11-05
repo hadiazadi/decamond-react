@@ -104,6 +104,7 @@ const styles: { [key: string]: React.CSSProperties } = {
     fontFamily: "'Segoe UI', sans-serif",
   },
   card: {
+    marginTop:"100px",
     background: "#fff",
     borderRadius: "20px",
     boxShadow: "0 8px 25px rgba(0,0,0,0.08)",

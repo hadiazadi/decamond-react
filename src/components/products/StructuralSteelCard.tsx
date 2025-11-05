@@ -8,8 +8,8 @@ interface StructuralSteelCardProps {
 
 export default function StructuralSteelCard({
   imageSrc = "/images/3-5.jpg",
-  title = "3-5-Structural Steel",
-  sourceFile = "3-5-Structural Steel.docx",
+  title = "Structural Steel",
+  sourceFile = "Structural Steel.docx",
 }: StructuralSteelCardProps): JSX.Element {
   const steelProducts = [
     "Angles", "Bars", "Flats", "Hollow Sections", "Channels", "Beams", "Pipes", "Tubing", "Sheets", "Grating Plates", "Expanded Metal"

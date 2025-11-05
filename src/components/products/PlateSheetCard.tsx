@@ -8,8 +8,8 @@ interface PlateSheetCardProps {
 
 export default function PlateSheetCard({
   imageSrc = "/images/4.jpg",
-  title = "3-4-Plate and Sheet",
-  sourceFile = "3-4-Plate and Sheet.docx",
+  title = "Plate and Sheet",
+  sourceFile = "Plate and Sheet.docx",
 }: PlateSheetCardProps): JSX.Element {
   const plateTypes = [
     "A36", "A131", "A283", "A529", "A573", "A283", "A285", "A572", "A656", "A633", "A709", "A841", "A572", "A514", "A515", "A516", "A517", "A588", "A537", "A387",

@@ -5,8 +5,8 @@ const ServicesCard: React.FC = () => {
     <main style={styles.container}>
       <article style={styles.card}>
         <div style={styles.content}>
-          <h1 style={styles.title}>5-Services</h1>
-          <div style={styles.meta}>Source file: 5-Services.docx</div>
+          <h1 style={styles.title}>Services</h1>
+          <div style={styles.meta}>Source file:Services.docx</div>
 
           <section style={styles.section}>
             <h2 style={styles.sectionTitle}>Project Management</h2>
@@ -134,6 +134,7 @@ const styles: { [key: string]: React.CSSProperties } = {
       "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial",
   },
   card: {
+    marginTop:"100px",
     width: "100%",
     maxWidth: "1000px",
     background: "#fff",
