@@ -1,0 +1,57 @@
+/* 🌙 Dark Theme Styles */
+
+.container {
+  padding: 40px 10%;
+  background: #0f172a; /* پس‌زمینه تیره */
+  min-height: 100vh;
+  color: #e2e8f0; /* رنگ متن روشن */
+  font-family: "Segoe UI", sans-serif;
+}
+
+.header {
+  margin-top: 200px;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  color: #38bdf8; /* آبی روشن زیبا */
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 1.4rem;
+  color: #94a3b8; /* خاکستری آبی */
+}
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #1e293b; /* پس‌زمینه کارت تیره‌تر */
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  background: #334155; /* روشن‌تر هنگام هاور */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card h3 {
+  color: #60a5fa; /* آبی روشن‌تر برای تیتر */
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.card p {
+  color: #cbd5e1; /* متن خاکستری روشن */
+  line-height: 1.7;
+}
