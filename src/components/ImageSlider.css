@@ -16,7 +16,7 @@
   
   .slide-image {
     border-radius: 16px;
-    height: 54vh;
+    height: 50vh;
     object-fit: cover;
     transition: opacity .6s ease-in-out;
 
