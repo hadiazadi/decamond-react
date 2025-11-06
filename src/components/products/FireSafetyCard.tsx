@@ -8,8 +8,8 @@ interface FireSafetyCardProps {
 
 export default function FireSafetyCard({
   imageSrc = "/images/3-8.jpg",
-  title = "3-8-Fire and Safety",
-  sourceFile = "3-8-Fire and Safety.docx",
+  title = "Fire and Safety",
+  sourceFile = "Fire and Safety.docx",
 }: FireSafetyCardProps): JSX.Element {
   const personnelProtection = [
     "Fire Fighting Helmet",
