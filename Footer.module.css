@@ -1,0 +1,89 @@
+.footer {
+  width: 100%;
+  background: #0b1320;
+  color: #e0e5ef;
+  padding: 2rem 1rem;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+.footerTop {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footerRow {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.footerAbout,
+.footerLinks {
+  flex: 1 1 200px;
+  min-width: 180px;
+}
+
+.siteName {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.footerContact p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.footerLinks h4 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.footerLinks ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.footerLinks a {
+  color: #a5b1c2;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footerLinks a:hover {
+  color: #2cd4a6;
+}
+
+.footerBottom {
+  text-align: center;
+  border-top: 1px solid #2a3247;
+  padding-top: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #a5b1c2;
+}
+
+/* 📱 واکنش‌گرا */
+@media (max-width: 768px) {
+  .footerRow {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+
+  .footerLinks ul {
+    align-items: center;
+  }
+}
