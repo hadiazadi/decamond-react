@@ -1,46 +1,27 @@
-// src/components/Header.tsx
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 
 const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
+  const [activeSubSubmenu, setActiveSubSubmenu] = useState<string | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 768) setMenuOpen(false);
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
   const handleMouseEnter = (name: string) => {
-    if (window.innerWidth > 768) {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      setActiveSubmenu(name);
-    }
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setActiveSubmenu(name);
   };
 
   const handleMouseLeave = () => {
-    if (window.innerWidth > 768) {
-      timeoutRef.current = setTimeout(() => setActiveSubmenu(null), 250);
-    }
-  };
-
-  const handleSubmenuClick = (name: string) => {
-    if (window.innerWidth <= 768) {
-      setActiveSubmenu(activeSubmenu === name ? null : name);
-    }
-  };
-
-  const closeMenuOnClick = () => {
-    if (window.innerWidth <= 768) {
-      setMenuOpen(false);
+    timeoutRef.current = setTimeout(() => {
       setActiveSubmenu(null);
-    }
+      setActiveSubSubmenu(null);
+    }, 300);
   };
+
+  const handleSubSubEnter = (name: string) => setActiveSubSubmenu(name);
+  const handleSubSubLeave = () => setActiveSubSubmenu(null);
 
   const colors = {
     bg: "#121212",
@@ -79,7 +60,7 @@ const Header: React.FC = () => {
           maxWidth: "1300px",
         }}
       >
-        {/* لوگو */}
+        {/* LOGO */}
         <a
           href="/"
           target="_blank"
@@ -106,7 +87,7 @@ const Header: React.FC = () => {
           <span>Decamond Petro Sazeh</span>
         </a>
 
-        {/* دکمه همبرگر */}
+        {/* Hamburger Button */}
         <button
           onClick={toggleMenu}
           style={{
@@ -117,165 +98,39 @@ const Header: React.FC = () => {
             color: colors.link,
             cursor: "pointer",
           }}
-          className={`hamburger-btn ${menuOpen ? "active" : ""}`}
+          className="hamburger-btn"
         >
           ☰
         </button>
 
-        {/* منو */}
+        {/* MENU */}
         <ul
-          className={`menu ${menuOpen ? "open" : ""}`}
           style={{
             listStyle: "none",
             display: "flex",
-            gap: "25px",
+            gap: "20px",
             margin: 0,
             padding: 0,
-            alignItems: "center",
-            transition: "all 0.3s ease",
           }}
+          className={`menu ${menuOpen ? "open" : ""}`}
         >
+          {/* 1️⃣ Home */}
           <li>
             <a
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={closeMenuOnClick}
               style={{
                 color: colors.link,
                 textDecoration: "none",
                 fontWeight: 500,
               }}
-              onMouseOver={(e) =>
-                (e.currentTarget.style.color = colors.linkHover)
-              }
-              onMouseOut={(e) => (e.currentTarget.style.color = colors.link)}
             >
               Home
             </a>
           </li>
 
-          {/* Products */}
-          <li
-            style={{ position: "relative" }}
-            onMouseEnter={() => handleMouseEnter("products")}
-            onMouseLeave={handleMouseLeave}
-          >
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                handleSubmenuClick("products");
-              }}
-              style={{
-                color: colors.link,
-                textDecoration: "none",
-                fontWeight: 500,
-                cursor: "pointer",
-              }}
-            >
-              Products ▾
-            </a>
-
-            {activeSubmenu === "products" && (
-              <ul
-                style={{
-                  position: window.innerWidth > 768 ? "absolute" : "relative",
-                  top: window.innerWidth > 768 ? "100%" : "0",
-                  left: 0,
-                  backgroundColor: colors.submenuBg,
-                  color: colors.submenuText,
-                  listStyle: "none",
-                  minWidth: "200px",
-                  display: "flex",
-                  flexDirection: "column",
-                  borderRadius: "8px",
-                  marginTop: "8px",
-                  padding: 0,
-                  overflow: "hidden",
-                }}
-              >
-                {[
-                  ["Rotating Equipments", "/products/RotatingEquipments"],
-                  ["Plate & Sheet", "/products/PlateSheetCard"],
-                  ["Structural Steel", "/products/StructuralSteelCard"],
-                  ["Electrical", "/products/ElectricalCard"],
-                  ["Instrumentation", "/products/InstrumentationCard"],
-                  ["Fire & Safety", "/products/FireSafetyCard"],
-                ].map(([label, href]) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={closeMenuOnClick}
-                      style={{
-                        color: colors.submenuText,
-                        padding: "10px 15px",
-                        display: "block",
-                        textDecoration: "none",
-                        transition: "all 0.2s ease",
-                      }}
-                      onMouseOver={(e) => {
-                        e.currentTarget.style.backgroundColor =
-                          colors.submenuHoverBg;
-                        e.currentTarget.style.color =
-                          colors.submenuHoverColor;
-                      }}
-                      onMouseOut={(e) => {
-                        e.currentTarget.style.backgroundColor = "transparent";
-                        e.currentTarget.style.color = colors.submenuText;
-                      }}
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-
-          <li>
-            <a
-              href="/ServicesCard"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenuOnClick}
-              style={{
-                color: colors.link,
-                textDecoration: "none",
-                fontWeight: 500,
-              }}
-              onMouseOver={(e) =>
-                (e.currentTarget.style.color = colors.linkHover)
-              }
-              onMouseOut={(e) => (e.currentTarget.style.color = colors.link)}
-            >
-              Services
-            </a>
-          </li>
-
-          <li>
-            <a
-              href="/Quality"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={closeMenuOnClick}
-              style={{
-                color: colors.link,
-                textDecoration: "none",
-                fontWeight: 500,
-              }}
-              onMouseOver={(e) =>
-                (e.currentTarget.style.color = colors.linkHover)
-              }
-              onMouseOut={(e) => (e.currentTarget.style.color = colors.link)}
-            >
-              Quality
-            </a>
-          </li>
-
-          {/* About */}
+          {/* 2️⃣ About Us */}
           <li
             style={{ position: "relative" }}
             onMouseEnter={() => handleMouseEnter("about")}
@@ -283,82 +138,235 @@ const Header: React.FC = () => {
           >
             <a
               href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                handleSubmenuClick("about");
-              }}
               style={{
                 color: colors.link,
                 textDecoration: "none",
                 fontWeight: 500,
-                cursor: "pointer",
               }}
+              onClick={(e) => e.preventDefault()}
             >
               About Us ▾
             </a>
 
             {activeSubmenu === "about" && (
-              <ul
-                style={{
-                  position: window.innerWidth > 768 ? "absolute" : "relative",
-                  top: window.innerWidth > 768 ? "100%" : "0",
-                  left: 0,
-                  backgroundColor: colors.submenuBg,
-                  listStyle: "none",
-                  minWidth: "200px",
-                  display: "flex",
-                  flexDirection: "column",
-                  borderRadius: "8px",
-                  marginTop: "8px",
-                  padding: 0,
-                  overflow: "hidden",
-                }}
-              >
+              <ul style={submenuStyle(colors)}>
                 {[
-                  ["About (EN)", "/about us/HomeAbout-en"],
-                  ["درباره ما (FA)", "/about us/HomeAbout-fa"],
+                  ["Introduction", "/about/introduction"],
+                  ["Mission, Vision & Value", "/about/mission"],
                 ].map(([label, href]) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={closeMenuOnClick}
-                      style={{
-                        color: colors.submenuText,
-                        padding: "10px 15px",
-                        display: "block",
-                        textDecoration: "none",
-                        transition: "all 0.2s ease",
-                      }}
-                      onMouseOver={(e) => {
-                        e.currentTarget.style.backgroundColor =
-                          colors.submenuHoverBg;
-                        e.currentTarget.style.color =
-                          colors.submenuHoverColor;
-                      }}
-                      onMouseOut={(e) => {
-                        e.currentTarget.style.backgroundColor = "transparent";
-                        e.currentTarget.style.color = colors.submenuText;
-                      }}
-                    >
-                      {label}
-                    </a>
-                  </li>
+                  <SubmenuItem key={label} label={label} href={href} colors={colors} />
                 ))}
               </ul>
             )}
           </li>
+
+          {/* 3️⃣ Products */}
+          <li
+            style={{ position: "relative" }}
+            onMouseEnter={() => handleMouseEnter("products")}
+            onMouseLeave={handleMouseLeave}
+          >
+            <a href="#" style={linkStyle(colors)} onClick={(e) => e.preventDefault()}>
+              Products ▾
+            </a>
+
+            {activeSubmenu === "products" && (
+              <ul style={submenuStyle(colors)}>
+                {/* 3-1 Rotating Equipment (۵ زیرمنو) */}
+                <li
+                  style={{ position: "relative" }}
+                  onMouseEnter={() => handleSubSubEnter("rotating")}
+                  onMouseLeave={handleSubSubLeave}
+                >
+                  <a href="#" style={submenuLink(colors)}>
+                    Rotating Equipment ▸
+                  </a>
+                  {activeSubSubmenu === "rotating" && (
+                    <ul style={subSubmenuStyle(colors)}>
+                      {[
+                        ["Gas turbine", "/products/rotating/pumps"],
+                        ["Steam Turbine", "/products/rotating/compressors"],
+                        ["Pump/Compressor", "/products/rotating/generators"],
+                        ["Diesel / Gas engine", "/products/rotating/turbines"],
+                        ["Electro motors", "/products/rotating/engines"],
+                      ].map(([label, href]) => (
+                        <SubmenuItem key={label} label={label} href={href} colors={colors} />
+                      ))}
+                    </ul>
+                  )}
+                </li>
+
+                {/* 3-2 Drilling Package (۱ زیرمنو) */}
+                <li
+                  style={{ position: "relative" }}
+                  onMouseEnter={() => handleSubSubEnter("drilling")}
+                  onMouseLeave={handleSubSubLeave}
+                >
+                  <a href="#" style={submenuLink(colors)}>
+                    Drilling Package ▸
+                  </a>
+                  {activeSubSubmenu === "drilling" && (
+                    <ul style={subSubmenuStyle(colors)}>
+                      <SubmenuItem
+                        label="Mud Pumps"
+                        href="/products/drilling/mud-pumps"
+                        colors={colors}
+                      />
+                    </ul>
+                  )}
+                </li>
+
+                {/* 3-3 Piping Material (۵ زیرمنو) */}
+                <li
+                  style={{ position: "relative" }}
+                  onMouseEnter={() => handleSubSubEnter("piping")}
+                  onMouseLeave={handleSubSubLeave}
+                >
+                  <a href="#" style={submenuLink(colors)}>
+                    Piping Material ▸
+                  </a>
+                  {activeSubSubmenu === "piping" && (
+                    <ul style={subSubmenuStyle(colors)}>
+                      {[
+                        ["Pipes", "/products/piping/pipes"],
+                        ["Fittings", "/products/piping/fittings"],
+                        ["Valves", "/products/piping/valves"],
+                        ["Flanges", "/products/piping/flanges"],
+                        ["Gaskets", "/products/piping/gaskets"],
+                      ].map(([label, href]) => (
+                        <SubmenuItem key={label} label={label} href={href} colors={colors} />
+                      ))}
+                    </ul>
+                  )}
+                </li>
+
+                {[
+                  ["Plate / Sheet", "/products/plate-sheet"],
+                  ["Structural Steel", "/products/structural-steel"],
+                  ["Electrical", "/products/electrical"],
+                  ["Instrument", "/products/instrument"],
+                  ["Fire & Safety", "/products/fire-safety"],
+                ].map(([label, href]) => (
+                  <SubmenuItem key={label} label={label} href={href} colors={colors} />
+                ))}
+              </ul>
+            )}
+          </li>
+
+          {/* 4️⃣ Installation */}
+          <li
+            style={{ position: "relative" }}
+            onMouseEnter={() => handleMouseEnter("installation")}
+            onMouseLeave={handleMouseLeave}
+          >
+            <a href="#" style={linkStyle(colors)} onClick={(e) => e.preventDefault()}>
+              Installation ▾
+            </a>
+
+            {activeSubmenu === "installation" && (
+              <ul style={submenuStyle(colors)}>
+                {/* 4-1 Site Preparation */}
+                <li
+                  style={{ position: "relative" }}
+                  onMouseEnter={() => handleSubSubEnter("site")}
+                  onMouseLeave={handleSubSubLeave}
+                >
+                  <a href="#" style={submenuLink(colors)}>
+                    Mechanical ▸
+                  </a>
+                  {activeSubSubmenu === "site" && (
+                    <ul style={subSubmenuStyle(colors)}>
+                      {[
+                        ["Fixed Equipments", "/installation/site/civil"],
+                        ["Rotary Equipments ", "/installation/site/mechanical"],
+                        ["Tankage", "/installation/site/electrical"],
+                      ].map(([label, href]) => (
+                        <SubmenuItem key={label} label={label} href={href} colors={colors} />
+                      ))}
+                    </ul>
+                  )}
+                </li>
+
+                {/* 4-2 System Configuration */}
+                <li
+                  style={{ position: "relative" }}
+                  onMouseEnter={() => handleSubSubEnter("system")}
+                  onMouseLeave={handleSubSubLeave}
+                >
+                  <a href="#" style={submenuLink(colors)}>
+                    Piping ▸
+                  </a>
+                  {activeSubSubmenu === "system" && (
+                    <ul style={subSubmenuStyle(colors)}>
+                      {[
+                        ["Piping Network", "/installation/system/hardware"],
+                        ["Insulation", "/installation/system/software"],
+                      ].map(([label, href]) => (
+                        <SubmenuItem key={label} label={label} href={href} colors={colors} />
+                      ))}
+                    </ul>
+                  )}
+                </li>
+
+                {/* 4-3 Final Testing */}
+                <SubmenuItem
+                  label="Electrical"
+                  href="/installation/final-testing"
+                  colors={colors}
+                />
+              </ul>
+            )}
+          </li>
+
+          {/* 5️⃣ Services */}
+          <li>
+            <a href="/services" target="_blank" rel="noopener noreferrer" style={linkStyle(colors)}>
+              Services
+            </a>
+          </li>
+
+          {/* 6️⃣ Quality */}
+          <li
+            style={{ position: "relative" }}
+            onMouseEnter={() => handleMouseEnter("quality")}
+            onMouseLeave={handleMouseLeave}
+          >
+            <a href="#" style={linkStyle(colors)} onClick={(e) => e.preventDefault()}>
+              Quality ▾
+            </a>
+            {activeSubmenu === "quality" && (
+              <ul style={submenuStyle(colors)}>
+                {[
+                  ["Quality Policy", "/quality/policy"],
+                  ["Quality Assurance", "/quality/assurance"],
+                  ["Quality Control", "/quality/control"],
+                ].map(([label, href]) => (
+                  <SubmenuItem key={label} label={label} href={href} colors={colors} />
+                ))}
+              </ul>
+            )}
+          </li>
+
+          {/* 7️⃣ Contact Us */}
+          <li>
+            <a
+              href="/contact"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={linkStyle(colors)}
+            >
+              Contact Us
+            </a>
+          </li>
         </ul>
       </nav>
 
-      {/* 📱 استایل واکنش‌گرا */}
+      {/* Mobile Style */}
       <style>{`
         @media (max-width: 768px) {
           .hamburger-btn {
             display: block !important;
           }
-
           .menu {
             position: absolute;
             top: 90px;
@@ -366,29 +374,87 @@ const Header: React.FC = () => {
             background: ${colors.bg};
             flex-direction: column;
             width: 100%;
-            overflow: hidden;
-            max-height: 0;
-            opacity: 0;
-            transition: all 0.4s ease;
+            display: none;
+            padding: 15px 0;
           }
-
           .menu.open {
-            max-height: 500px;
-            opacity: 1;
-          }
-
-          .menu li {
-            text-align: center;
-            padding: 10px 0;
-          }
-
-          .menu li a {
-            font-size: 1rem;
+            display: flex;
           }
         }
       `}</style>
     </header>
   );
 };
+
+// 🔹 Helper Components & Styles
+const submenuStyle = (colors: any) => ({
+  position: "absolute" as const,
+  top: "100%",
+  left: 0,
+  backgroundColor: colors.submenuBg,
+  listStyle: "none",
+  minWidth: "220px",
+  display: "flex",
+  flexDirection: "column" as const,
+  boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
+  borderRadius: "8px",
+  padding: 0,
+});
+
+const subSubmenuStyle = (colors: any) => ({
+  position: "absolute" as const,
+  top: 0,
+  left: "100%",
+  backgroundColor: colors.submenuBg,
+  listStyle: "none",
+  minWidth: "200px",
+  display: "flex",
+  flexDirection: "column" as const,
+  boxShadow: "0 4px 10px rgba(0,0,0,0.3)",
+  borderRadius: "8px",
+  padding: 0,
+});
+
+const linkStyle = (colors: any) => ({
+  color: colors.link,
+  textDecoration: "none",
+  fontWeight: 500,
+});
+
+const submenuLink = (colors: any) => ({
+  color: colors.submenuText,
+  padding: "10px 15px",
+  display: "block",
+  textDecoration: "none",
+});
+
+const SubmenuItem = ({
+  label,
+  href,
+  colors,
+}: {
+  label: string;
+  href: string;
+  colors: any;
+}) => (
+  <li>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={submenuLink(colors)}
+      onMouseOver={(e) => {
+        e.currentTarget.style.backgroundColor = colors.submenuHoverBg;
+        e.currentTarget.style.color = colors.submenuHoverColor;
+      }}
+      onMouseOut={(e) => {
+        e.currentTarget.style.backgroundColor = "transparent";
+        e.currentTarget.style.color = colors.submenuText;
+      }}
+    >
+      {label}
+    </a>
+  </li>
+);
 
 export default Header;
